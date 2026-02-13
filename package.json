@@ -1,0 +1,26 @@
+{
+  "name": "Gigooo スライド",
+  "version": "1.0.0",
+  "description": "ギグーで使うスライドたち",
+  "scripts": {
+    "dev": "marp -s slides/ --theme-set themes/",
+    "dev:single": "marp -s slides/00-title.md --theme-set themes/",
+    "build": "marp --input-dir slides/ --theme-set themes/ --pdf --allow-local-files --output pdfs/",
+    "build:html": "marp --input-dir slides/ --theme-set themes/ --html --allow-local-files --output html/",
+    "watch": "marp -w --input-dir slides/ --theme-set themes/ --pdf --allow-local-files --output pdfs/",
+    "tailwind:build": "tailwindcss -i src/input.css -o themes/tailwind.css --minify",
+    "tailwind:watch": "tailwindcss -i src/input.css -o themes/tailwind.css --watch",
+    "preview": "marp --preview slides/"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.1.1",
+    "playwright": "^1.58.1",
+    "tailwindcss": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@marp-team/marp-core": "^4.2.0"
+  }
+}

@@ -1,0 +1,89 @@
+name: Generate PDFs from Marp slides
+
+on:
+  push:
+    paths:
+      - 'slides/**/*.md'
+      - 'themes/**/*.css'
+      - '.github/workflows/generate-pdfs.yml'
+  pull_request:
+    paths:
+      - 'slides/**/*.md'
+      - 'themes/**/*.css'
+      - '.github/workflows/generate-pdfs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-pdfs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install Japanese fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra
+          fc-cache -fv
+
+      - name: Install Chromium dependencies
+        run: |
+          sudo apt-get install -y \
+            libgbm-dev \
+            libxkbcommon-x11-0 \
+            libxss1 \
+            libgtk-3-0 \
+            libnss3 \
+            libasound2t64 || sudo apt-get install -y libasound2
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build Tailwind CSS
+        run: bun run tailwind:build
+
+      - name: Create output directory
+        run: mkdir -p pdfs
+
+      - name: Generate PDFs
+        run: |
+          for file in slides/*.md; do
+            filename=$(basename "$file" .md)
+            echo "Generating PDF for $filename..."
+            bunx @marp-team/marp-cli "$file" \
+              --theme-set themes/ \
+              --pdf \
+              --allow-local-files \
+              --pdf-notes \
+              --pdf-outlines \
+              -o "pdfs/${filename}.pdf"
+          done
+
+      - name: List generated PDFs
+        run: ls -la pdfs/
+
+      - name: Upload PDFs as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: slide-pdfs
+          path: pdfs/*.pdf
+          retention-days: 30
+
+      - name: Commit and push PDFs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Generate PDFs from Marp slides [skip ci]"
+          file_pattern: pdfs/*.pdf
+          commit_user_name: github-actions[bot]
+          commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_author: GitHub Actions <actions@github.com>

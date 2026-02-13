@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  /* ============================================
+   * GiGOOO Design System - Tailwind CSS v4
+   * ============================================ */
+
+  /* -----------------------------------------
+   * Magenta (Primary: #E73253)
+   * ----------------------------------------- */
+  --color-magenta-50: #FEF2F4;
+  --color-magenta-100: #FDE6EA;
+  --color-magenta-200: #FBD0D9;
+  --color-magenta-300: #F7A8B8;
+  --color-magenta-400: #F17791;
+  --color-magenta-500: #E73253;
+  --color-magenta-600: #D42648;
+  --color-magenta-700: #B21D3C;
+  --color-magenta-800: #951B38;
+  --color-magenta-900: #7E1A35;
+  --color-magenta-950: #460A18;
+
+  /* -----------------------------------------
+   * Orange (Primary: #EB6100)
+   * ----------------------------------------- */
+  --color-orange-50: #FFF7ED;
+  --color-orange-100: #FFEDD5;
+  --color-orange-200: #FED7AA;
+  --color-orange-300: #FDBA74;
+  --color-orange-400: #F59342;
+  --color-orange-500: #EB6100;
+  --color-orange-600: #D45500;
+  --color-orange-700: #B04500;
+  --color-orange-800: #8C3900;
+  --color-orange-900: #733000;
+  --color-orange-950: #421A00;
+
+  /* -----------------------------------------
+   * Gold (Primary: #F49E00)
+   * ----------------------------------------- */
+  --color-gold-50: #FFFBEB;
+  --color-gold-100: #FEF3C7;
+  --color-gold-200: #FDE68A;
+  --color-gold-300: #FCD34D;
+  --color-gold-400: #F9BD1E;
+  --color-gold-500: #F49E00;
+  --color-gold-600: #D88500;
+  --color-gold-700: #B46A00;
+  --color-gold-800: #925500;
+  --color-gold-900: #784500;
+  --color-gold-950: #452600;
+
+  /* -----------------------------------------
+   * Neutral (Gray Scale)
+   * ----------------------------------------- */
+  --color-neutral-50: #FBFBFB;
+  --color-neutral-100: #F5F5F5;
+  --color-neutral-200: #F2F2F2;
+  --color-neutral-300: #E5E5E5;
+  --color-neutral-400: #C4C4C4;
+  --color-neutral-500: #9D9D9D;
+  --color-neutral-600: #737373;
+  --color-neutral-700: #525252;
+  --color-neutral-800: #333333;
+  --color-neutral-900: #1D1D1D;
+  --color-neutral-950: #0F0F0F;
+
+  /* -----------------------------------------
+   * Semantic Colors
+   * ----------------------------------------- */
+  --color-success-50: #F0FDF4;
+  --color-success-500: #22C55E;
+  --color-success-600: #16A34A;
+  --color-success-700: #15803D;
+
+  --color-warning-50: #FFFBEB;
+  --color-warning-500: #F49E00;
+  --color-warning-600: #D88500;
+  --color-warning-700: #B46A00;
+
+  --color-error-50: #FEF2F4;
+  --color-error-500: #E73253;
+  --color-error-600: #D42648;
+  --color-error-700: #B21D3C;
+
+  --color-info-50: #EFF6FF;
+  --color-info-500: #3B82F6;
+  --color-info-600: #2563EB;
+  --color-info-700: #1D4ED8;
+
+  /* -----------------------------------------
+   * Font Family
+   * ----------------------------------------- */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-ja: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+  --font-en: 'Inter', 'Helvetica Neue', sans-serif;
+  --font-mono: 'Fira Code', 'JetBrains Mono', monospace;
+
+  /* -----------------------------------------
+   * Font Size
+   * ----------------------------------------- */
+  --font-size-base: 16px;
+  --font-size-ss: 18px;
+  --font-size-sm: 20px;
+  --font-size-sl: 23px;
+  --font-size-ms: 26px;
+  --font-size-mm: 29px;
+  --font-size-ml: 32px;
+  --font-size-lg: 36px;
+
+  /* -----------------------------------------
+   * Line Height
+   * ----------------------------------------- */
+  --line-height-base: 1.75;
+  --line-height-sm: 1.6;
+  --line-height-lg: 1.25;
+
+  /* -----------------------------------------
+   * Spacing (8px base unit)
+   * ----------------------------------------- */
+  --spacing-0: 0;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+
+  /* -----------------------------------------
+   * Border Radius
+   * ----------------------------------------- */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* -----------------------------------------
+   * Button Specific
+   * ----------------------------------------- */
+  --radius-button: 8px;
+  --spacing-button-x: 24px;
+  --spacing-button-y: 12px;
+
+  /* -----------------------------------------
+   * Gradient
+   * ----------------------------------------- */
+  --gradient-primary: linear-gradient(
+    90deg,
+    var(--color-magenta-500) 0%,
+    var(--color-orange-500) 50%,
+    var(--color-gold-500) 100%
+  );
+}
+
+/* ============================================
+ * Marp-specific utility classes
+ * These are available for use in Marp slides
+ * via HTML elements with class attributes
+ * ============================================ */
+
+/* Disable Tailwind's preflight to avoid conflicts with Marp */
+@layer base {
+  /* Reset only necessary elements */
+}
+
+/* Custom utility classes for Marp slides */
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-bg {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-border {
+    border: 2px solid transparent;
+    border-image: var(--gradient-primary) 1;
+  }
+}

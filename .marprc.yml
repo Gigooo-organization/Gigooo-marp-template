@@ -1,0 +1,24 @@
+# Marp CLI Configuration
+# https://github.com/marp-team/marp-cli
+
+# Theme configuration
+theme: gigooo-gradient
+themeSet:
+  - ./themes/gigooo-gradient.css
+  - ./themes/tailwind.css
+
+# Output options
+html: true
+pdf: true
+allowLocalFiles: true
+
+# PDF options
+pdfNotes: true
+pdfOutlines: true
+
+# Image options
+images: png
+
+# Custom engine for Twemoji support
+# Converts Unicode emoji to Twemoji SVG for consistent PDF/HTML rendering
+engine: ./engine.mjs
